@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bret Leon Asugo — CRO Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a08;
+    --surface: #111110;
+    --border: #222220;
+    --gold: #c9a84c;
+    --gold-dim: #8a6e2f;
+    --amber: #e8a020;
+    --text: #e8e4d8;
+    --text-muted: #7a7668;
+    --text-dim: #4a4840;
+    --white: #f5f2ea;
+    --red: #c44b3a;
+    --green: #4a8c5c;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,8,0.92);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--bg);
+    background: var(--gold);
+    padding: 8px 18px;
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--amber); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -200px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-left {
+    padding: 80px 48px 80px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--border);
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(46px, 5vw, 72px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 2.2vw, 28px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    line-height: 1.3;
+  }
+
+  .hero-desc {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 40px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--gold);
+    padding: 14px 28px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--amber); transform: translateY(-1px); }
+
+  .btn-ghost {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--gold); border-color: var(--gold); }
+
+  .hero-right {
+    padding: 80px 80px 80px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .stat-row {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .stat-row:first-child { border-top: 1px solid var(--border); }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    min-width: 120px;
+  }
+
+  .stat-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 4px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .stat-source {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+
+  .stat-arrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--green);
+    letter-spacing: 0.05em;
+    padding-top: 6px;
+  }
+
+  /* ─── SECTION SHARED ─── */
+  section {
+    padding: 100px 80px;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 120px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+  }
+
+  h2 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  /* ─── ABOUT ─── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 52px;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.85;
+    margin-bottom: 20px;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .skills-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .skill-category {
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    background: var(--surface);
+    position: relative;
+  }
+
+  .skill-cat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .skill-tag {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 3px 10px;
+  }
+
+  /* ─── CASE STUDIES ─── */
+  .cases-section { padding: 100px 0; }
+
+  .cases-header { padding: 0 80px 52px; }
+
+  .case-study {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .case-study:hover { background: rgba(201,168,76,0.02); }
+
+  .case-left {
+    padding: 60px 80px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .case-index {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+  }
+
+  .case-client {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .case-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .case-desc {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .case-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 24px;
+  }
+
+  .case-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+  }
+
+  .case-right {
+    padding: 60px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .case-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 36px;
+  }
+
+  .metric-row {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .metric-row:last-child { border-bottom: none; }
+
+  .metric-name {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .metric-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+
+  .case-insight {
+    background: var(--surface);
+    border-left: 2px solid var(--gold);
+    padding: 18px 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-style: italic;
+    margin-top: auto;
+  }
+
+  .case-insight strong {
+    color: var(--text);
+    font-style: normal;
+  }
+
+  /* ─── PROCESS ─── */
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin-top: 52px;
+    border: 1px solid var(--border);
+  }
+
+  .process-step {
+    padding: 32px 24px;
+    border-right: 1px solid var(--border);
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .process-step:last-child { border-right: none; }
+  .process-step:hover { background: rgba(201,168,76,0.03); }
+
+  .process-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--gold-dim);
+    margin-bottom: 16px;
+  }
+
+  .process-step h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .process-step p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ─── EXPERIENCE ─── */
+  .exp-list {
+    margin-top: 52px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 48px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  .exp-item:first-child { border-top: 1px solid var(--border); }
+
+  .exp-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .exp-period {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+  }
+
+  .exp-company {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .exp-type {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .exp-content {}
+
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .exp-wins {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .exp-win {
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    align-items: flex-start;
+  }
+
+  .exp-win::before {
+    content: '→';
+    color: var(--gold);
+    flex-shrink: 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    margin-top: 2px;
+  }
+
+  .exp-win strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ─── TOOLS ─── */
+  .tools-section {
+    background: var(--surface);
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 52px;
+    border: 1px solid var(--border);
+  }
+
+  .tool-item {
+    background: var(--surface);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: background 0.2s;
+  }
+
+  .tool-item:hover { background: rgba(201,168,76,0.04); }
+
+  .tool-icon {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+
+  .tool-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .tool-cat {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ─── CERTS ─── */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 52px;
+  }
+
+  .cert-item {
+    border: 1px solid var(--border);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--surface);
+    transition: border-color 0.2s;
+  }
+
+  .cert-item:hover { border-color: var(--gold-dim); }
+
+  .cert-issuer {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .cert-name {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-left h2 { margin-bottom: 20px; }
+
+  .contact-left p {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 400px;
+    margin-bottom: 36px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .contact-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    transition: padding-left 0.2s;
+  }
+
+  .contact-link:first-child { border-top: 1px solid var(--border); }
+  .contact-link:hover { padding-left: 8px; }
+
+  .contact-link-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .contact-link-val {
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  .contact-link:hover .contact-link-val { color: var(--gold); }
+
+  .contact-right {
+    padding-top: 8px;
+  }
+
+  .availability-card {
+    border: 1px solid var(--border);
+    padding: 32px;
+    background: var(--bg);
+  }
+
+  .avail-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .avail-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .avail-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s ease infinite;
+  }
+
+  .avail-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .avail-types {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .avail-type {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .avail-type::before {
+    content: '✓';
+    color: var(--gold);
+    font-size: 11px;
+  }
+
+  .avail-cta {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--gold);
+    padding: 14px 24px;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .avail-cta:hover { background: var(--amber); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 24px 80px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+  }
+
+  .footer-right {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.6; transform: scale(1.3); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── DIVIDER RULE ─── */
+  .rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0 80px;
+  }
+
+  /* ─── HIGHLIGHT BAND ─── */
+  .highlight-band {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .band-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .band-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+
+  .band-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    max-width: 120px;
+    line-height: 1.4;
+  }
+
+  .band-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--border);
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold-dim); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Bret Leon Asugo</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#tools">Stack</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:asugoleon@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="border-top: none; padding-bottom: 0;">
+  <div class="hero-left">
+    <div class="hero-tag">CRO Specialist · Nairobi, Kenya</div>
+    <h1>Convert<br><em>Traffic</em><br>Into Revenue.</h1>
+    <p class="hero-subtitle">5+ years at the intersection of<br>data, copy, and conversion strategy.</p>
+    <p class="hero-desc">
+      I turn analytics into action plans and copy into conversion infrastructure.
+      From keyword-gap analysis to landing page architecture — every decision I make is traceable to a metric that matters.
+    </p>
+    <div class="hero-actions">
+      <a href="#work" class="btn-primary">View Case Studies</a>
+      <a href="#contact" class="btn-ghost">Let's Talk →</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-row">
+      <div class="stat-num">128%</div>
+      <div class="stat-detail">
+        <span class="stat-label">Lead Generation Increase</span>
+        <span class="stat-source">Landing page copy optimisation · Attrock Agency</span>
+      </div>
+      <div class="stat-arrow">↑ Direct</div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-num">300K+</div>
+      <div class="stat-detail">
+        <span class="stat-label">Monthly Organic Visitors</span>
+        <span class="stat-source">SEO content strategy · Search intent mapping</span>
+      </div>
+      <div class="stat-arrow">↑ Organic</div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-num">$160K</div>
+      <div class="stat-detail">
+        <span class="stat-label">Influencer Media Value Generated</span>
+        <span class="stat-source">Campaign strategy · Audience targeting</span>
+      </div>
+      <div class="stat-arrow">↑ Earned</div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-num">5+</div>
+      <div class="stat-detail">
+        <span class="stat-label">Years of Documented CRO Results</span>
+        <span class="stat-source">SaaS · Travel · Retail · Finance verticals</span>
+      </div>
+      <div class="stat-arrow">↑ YoY</div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHT BAND -->
+<div class="highlight-band reveal">
+  <div class="band-stat">
+    <div class="band-num">16</div>
+    <div class="band-label">Product pages built with full CRO architecture</div>
+  </div>
+  <div class="band-divider"></div>
+  <div class="band-stat">
+    <div class="band-num">3,045</div>
+    <div class="band-label">Keyword gap closed for Solano Jewelers vs top competitor</div>
+  </div>
+  <div class="band-divider"></div>
+  <div class="band-stat">
+    <div class="band-num">$4.54</div>
+    <div class="band-label">CPC targeted — highest-value transactional keyword in set</div>
+  </div>
+  <div class="band-divider"></div>
+  <div class="band-stat">
+    <div class="band-num">200+</div>
+    <div class="band-label">Entrepreneurs content-scaled via SpeakUp Studio copy</div>
+  </div>
+  <div class="band-divider"></div>
+  <div class="band-stat">
+    <div class="band-num">Forbes</div>
+    <div class="band-label">+ HuffPost placements secured for clients</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+  <div class="section-label">About</div>
+  <h2>Not Just Copy.<br><em>Conversion Infrastructure.</em></h2>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm a <strong>CRO Specialist</strong> with a Business Administration (Finance) background — which means I don't just write copy that sounds good. I build systems that produce measurable, reportable outcomes across the full conversion funnel.
+      </p>
+      <p>
+        My work spans <strong>landing page architecture, SEO-driven product copy, A/B testing strategy, and user intent mapping</strong>. I've worked across SaaS, fine jewellery, travel, and professional services — and the thread through all of it is the same: identify the gap between what users want and what the page delivers, then close it.
+      </p>
+      <p>
+        I don't guess. Every keyword I target has a CPC signal behind it. Every headline I write has a documented intent type it's designed to satisfy. Every CTA I propose has a micro-conversion rationale. That's the difference between content and <strong>conversion infrastructure</strong>.
+      </p>
+      <p>
+        Based in Nairobi, Kenya. Available for remote engagements globally.
+      </p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-category">
+        <div class="skill-cat-label">CRO & Optimisation</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Conversion Funnel Analysis</span>
+          <span class="skill-tag">Landing Page Optimisation</span>
+          <span class="skill-tag">A/B Testing</span>
+          <span class="skill-tag">Multivariate Testing</span>
+          <span class="skill-tag">CTA Optimisation</span>
+          <span class="skill-tag">UX Copywriting</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-label">Analytics & Data</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Google Analytics GA4</span>
+          <span class="skill-tag">SEMrush</span>
+          <span class="skill-tag">Microsoft Power BI</span>
+          <span class="skill-tag">Bounce Rate Analysis</span>
+          <span class="skill-tag">KPI Reporting</span>
+          <span class="skill-tag">Ubersuggest</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-label">SEO & Content</div>
+        <div class="skill-tags">
+          <span class="skill-tag">On-Page SEO</span>
+          <span class="skill-tag">Keyword & Intent Mapping</span>
+          <span class="skill-tag">E-E-A-T Signals</span>
+          <span class="skill-tag">Featured Snippets</span>
+          <span class="skill-tag">Organic Traffic Growth</span>
+          <span class="skill-tag">YMYL Copy</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-label">Campaign & Funnel</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Lead Generation</span>
+          <span class="skill-tag">Email Marketing</span>
+          <span class="skill-tag">Marketing Automation</span>
+          <span class="skill-tag">Audience Segmentation</span>
+          <span class="skill-tag">Multi-Channel Optimisation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="work" class="cases-section" style="padding: 0; border-top: 1px solid var(--border);">
+  <div class="cases-header reveal" style="padding-top: 100px;">
+    <div class="section-label">Selected Work</div>
+    <h2>Case Studies in<br><em>Applied CRO</em></h2>
+  </div>
+
+  <!-- CASE 1: SOLANO JEWELERS -->
+  <div class="case-study reveal">
+    <div class="case-left">
+      <div>
+        <div class="case-index">01 / 02</div>
+      </div>
+      <div>
+        <div class="case-client">Solano Jewelers · Lafayette, CA</div>
+        <div class="case-title">SEO Product Copy & Web Build Strategy for a Fine Jewellery Retailer</div>
+        <p class="case-desc">
+          A pre-launch SEO and CRO engagement for a fine jewellery retailer building their first optimised website. The brief: close a 3,045-keyword gap against the top competitor and build product pages that rank, earn the click, and convert high-intent local shoppers.
+        </p>
+        <p class="case-desc" style="margin-top: 14px;">
+          I conducted a full competitor keyword gap analysis using Ubersuggest, mapped all target keywords by purchase intent, and engineered 16 fully optimised product pages using a 5-element copy framework: SEO title, meta description, image alt text, on-page description, and target keywords. Every decision was documented and traceable to live keyword data.
+        </p>
+        <p class="case-desc" style="margin-top: 14px;">
+          The copy framework deliberately targeted only transactional and commercial-investigation intent keywords (CPC > $0.00), excluded informational queries from product pages, and embedded E-E-A-T signals to satisfy Google's YMYL quality requirements for high-value purchase pages.
+        </p>
+        <div class="case-tags">
+          <span class="case-tag">Keyword Gap Analysis</span>
+          <span class="case-tag">Search Intent Mapping</span>
+          <span class="case-tag">CPC Signal Validation</span>
+          <span class="case-tag">CTR Engineering</span>
+          <span class="case-tag">E-E-A-T</span>
+          <span class="case-tag">Product Page CRO</span>
+          <span class="case-tag">YMYL Copy</span>
+          <span class="case-tag">Local SEO</span>
+        </div>
+      </div>
+      <div></div>
+    </div>
+
+    <div class="case-right">
+      <div class="case-metrics">
+        <div class="metric-row">
+          <span class="metric-name">Keyword gap vs primary competitor</span>
+          <span class="metric-val">3,045</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Keywords vs. direct local rival</span>
+          <span class="metric-val">561</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Product pages built & optimised</span>
+          <span class="metric-val">16</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Highest CPC keyword targeted</span>
+          <span class="metric-val">$4.54</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Pre-build SERP position (vs. target)</span>
+          <span class="metric-val">#56 → #4</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Product page inventory value range</span>
+          <span class="metric-val">$1.4K–$6.4K</span>
+        </div>
+      </div>
+      <div class="case-insight">
+        <strong>Key insight applied:</strong> The CPC signal is the most reliable proxy for purchase intent available in keyword research. Advertisers don't spend money on clicks that don't convert. A $4.54 CPC with a Paid Difficulty of 100 but SEO Difficulty of only 16 is a rare and highly valuable gap — the product page copy was built around exactly this term.
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 2: SPEAKUP STUDIO -->
+  <div class="case-study reveal">
+    <div class="case-left">
+      <div>
+        <div class="case-index">02 / 02</div>
+      </div>
+      <div>
+        <div class="case-client">Speak Up Studio · Content Brand</div>
+        <div class="case-title">Full Landing Page Copy Overhaul for a $997 Content Production Service</div>
+        <p class="case-desc">
+          A complete landing page copy audit and rewrite for Speak Up Studio — a content production brand selling a $997 one-day studio session to coaches and consultants. The existing copy had been built around generic authority language and feature lists that undersold strong client results.
+        </p>
+        <p class="case-desc" style="margin-top: 14px;">
+          I identified six specific copy gaps across five landing page sections and rewrote every element: hero headline, subheadline, CTAs, pricing ladder framing, client testimonial narratives, feature descriptions, and strategy section. Every gap was diagnosed first, then solved with copy that addressed the specific conversion failure.
+        </p>
+        <p class="case-desc" style="margin-top: 14px;">
+          Key interventions included rewriting passive CTAs into action-verb-led conversion triggers, restructuring testimonials from raw stats into three-part result narratives (problem → intervention → outcome), and repositioning the $997 price point from a liability into a deliberate strategic entry signal.
+        </p>
+        <div class="case-tags">
+          <span class="case-tag">Landing Page Audit</span>
+          <span class="case-tag">CTA Optimisation</span>
+          <span class="case-tag">Pricing Ladder Copy</span>
+          <span class="case-tag">Social Proof Engineering</span>
+          <span class="case-tag">Hero Copy</span>
+          <span class="case-tag">Conversion Copywriting</span>
+          <span class="case-tag">High-AOV Page CRO</span>
+        </div>
+      </div>
+      <div></div>
+    </div>
+
+    <div class="case-right">
+      <div class="case-metrics">
+        <div class="metric-row">
+          <span class="metric-name">Copy gaps identified & fixed</span>
+          <span class="metric-val">6</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Landing page sections rewritten</span>
+          <span class="metric-val">5</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Client entrepreneurs served by brand</span>
+          <span class="metric-val">200+</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Pricing ladder engineered (tiers)</span>
+          <span class="metric-val">$997–$4.5K</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">LinkedIn views — featured client result</span>
+          <span class="metric-val">1M+</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Follower growth — featured client (6mo)</span>
+          <span class="metric-val">1K → 10K</span>
+        </div>
+      </div>
+      <div class="case-insight">
+        <strong>Key insight applied:</strong> The meta description is advertising copy, not a summary. Its only job is to earn the click. None of the competing pages were writing product-specific metas — they were writing store descriptions. The same principle applied here: every CTA and headline was rewritten to direct rather than describe, opening with action verbs and leading with the most conversion-critical specification.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="reveal" style="background: var(--surface);">
+  <div class="section-label">How I Work</div>
+  <h2>The CRO<br><em>Framework</em></h2>
+  <div class="process-grid">
+    <div class="process-step">
+      <div class="process-num">01</div>
+      <h4>Data Audit</h4>
+      <p>GA4, Search Console, SEMrush, Ubersuggest. I establish the baseline — where traffic is, where it's leaking, and what keywords competitors hold that you don't.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num">02</div>
+      <h4>Intent Mapping</h4>
+      <p>Every keyword is classified by purchase intent type. Informational, navigational, commercial investigation, transactional. Product pages only target the last two.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num">03</div>
+      <h4>CPC Validation</h4>
+      <p>Advertiser spend is the most reliable proxy for conversion intent. Zero-CPC keywords are excluded from product page targeting regardless of search volume.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num">04</div>
+      <h4>Copy Architecture</h4>
+      <p>Every page gets a five-element structure: SEO title, meta description, image alt text, on-page description, and target keywords — each serving a non-interchangeable role.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num">05</div>
+      <h4>Measure & Iterate</h4>
+      <p>Post-launch: impressions, CTR, avg. position, bounce rate, time on page. A documented decision tree determines which element to fix first — no guesswork.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="reveal">
+  <div class="section-label">Experience</div>
+  <h2>Where the Results<br><em>Were Built</em></h2>
+
+  <div class="exp-list">
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-period">2025 – Present</span>
+        <span class="exp-company">Lily's Marketing Solutions</span>
+        <span class="exp-type">Freelance · Nairobi</span>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Content Marketing Specialist</div>
+        <div class="exp-wins">
+          <div class="exp-win">End-to-end content marketing campaigns with a CRO lens — conducting audits and competitive analysis to identify <strong>conversion bottlenecks</strong> across client digital assets.</div>
+          <div class="exp-win">Systematic performance analysis and hypothesis-driven optimisation to improve <strong>SEO rankings and engagement metrics</strong>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-period">2023 – Present</span>
+        <span class="exp-company">Attrock Digital Marketing</span>
+        <span class="exp-type">Consultant · Remote</span>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Content Consultant</div>
+        <div class="exp-wins">
+          <div class="exp-win">Conversion-focused landing page copy that <strong>increased client leads by 128%</strong> — directly aligning copywriting with user psychology and intent signals.</div>
+          <div class="exp-win">Blog content generating <strong>300K+ monthly organic visitors</strong> through deep search intent understanding and on-page optimisation.</div>
+          <div class="exp-win">Thought leadership securing <strong>Forbes and HuffPost placements</strong> — building domain authority and trust signals that improve site-wide conversion.</div>
+          <div class="exp-win">ROI-focused B2B SaaS case studies and white papers functioning as <strong>high-converting bottom-of-funnel assets</strong>.</div>
+          <div class="exp-win">Influencer marketing content generating <strong>$160K in media value</strong>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-period">2022 – 2025</span>
+        <span class="exp-company">Destinations Kenya</span>
+        <span class="exp-type">Full-time · Remote</span>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Head of Content</div>
+        <div class="exp-wins">
+          <div class="exp-win">Led content strategy with performance accountability — analysing engagement, <strong>email conversion rates</strong>, and content performance data to refine messaging.</div>
+          <div class="exp-win">Email marketing campaigns targeting international travellers — optimising <strong>subject lines, CTAs, and content flow</strong> to improve open rates and booking conversion.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-period">2021 – 2023</span>
+        <span class="exp-company">Smart Digital Marketing</span>
+        <span class="exp-type">Specialist · Dubai (Remote)</span>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Marketing Content Specialist</div>
+        <div class="exp-wins">
+          <div class="exp-win">Conversion-focused website copy and landing pages across <strong>technology, retail, and professional services</strong> clients.</div>
+          <div class="exp-win">Marketing automation workflows for <strong>lead nurturing</strong> — designing content touchpoints that guided prospects systematically through the conversion funnel.</div>
+          <div class="exp-win">Data-driven strategic recommendations from content performance metrics — a core CRO competency applied across a diverse client portfolio.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-period">2021 – 2022</span>
+        <span class="exp-company">Launch Space</span>
+        <span class="exp-type">Freelance · UK (Remote)</span>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Content Marketing Specialist</div>
+        <div class="exp-wins">
+          <div class="exp-win">Conversion-focused landing pages for <strong>SaaS product launches</strong> — applying value proposition clarity, social proof integration, and CTA optimisation.</div>
+          <div class="exp-win">Monthly performance reports with strategic recommendations — translating analytics data into <strong>actionable conversion improvement strategies</strong>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="tools-section reveal">
+  <div class="section-label">Tools & Stack</div>
+  <h2>The Instruments<br><em>Behind the Results</em></h2>
+  <div class="tools-grid">
+    <div class="tool-item">
+      <div class="tool-icon">📊</div>
+      <div class="tool-name">Google Analytics 4</div>
+      <div class="tool-cat">Analytics</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-icon">🔍</div>
+      <div class="tool-name">SEMrush</div>
+      <div class="tool-cat">SEO & Research</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-icon">🔎</div>
+      <div class="tool-name">Ubersuggest</div>
+      <div class="tool-cat">Keyword Intelligence</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-icon">📈</div>
+      <div class="tool-name">Microsoft Power BI</div>
+      <div class="tool-cat">Data Visualisation</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-icon">🖥️</div>
+      <div class="tool-name">Google Search Console</div>
+      <div class="tool-cat">Performance Tracking</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-icon">🔬</div>
+      <div class="tool-name">A/B Testing Frameworks</div>
+      <div class="tool-cat">CRO Testing</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-icon">✉️</div>
+      <div class="tool-name">Email Marketing Platforms</div>
+      <div class="tool-cat">Automation & Nurture</div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-icon">🎯</div>
+      <div class="tool-name">Google Keyword Planner</div>
+      <div class="tool-cat">Intent Research</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="reveal">
+  <div class="section-label">Education & Credentials</div>
+  <h2>The Foundation<br><em>Behind the Work</em></h2>
+  <div class="cert-grid">
+    <div class="cert-item">
+      <div class="cert-issuer">Maseno University</div>
+      <div class="cert-name">Bachelor of Business Administration with IT (Finance Option) — Second Class Honours (Upper Division) · 2016–2021</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-issuer">SEMrush Academy</div>
+      <div class="cert-name">Digital Marketing Certification</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-issuer">Grow with Google</div>
+      <div class="cert-name">Fundamentals of Digital Marketing</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-issuer">LinkedIn Learning</div>
+      <div class="cert-name">Improving SEO for Websites</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-issuer">Udemy</div>
+      <div class="cert-name">Microsoft Power BI: A Complete Introduction</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-issuer">Mwangaza College</div>
+      <div class="cert-name">CPA Section I & II — Analytical & Financial Rigour</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section reveal">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <div class="section-label">Contact</div>
+      <h2>Ready to Turn<br><em>Traffic Into Revenue?</em></h2>
+      <p>
+        I work with brands that are serious about CRO — not surface-level tweaks, but full-funnel analysis, data-backed copy architecture, and iteration frameworks that compound over time. If that's what you're looking for, let's talk.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:asugoleon@gmail.com" class="contact-link">
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-val">asugoleon@gmail.com</span>
+        </a>
+        <a href="tel:+254113480877" class="contact-link">
+          <span class="contact-link-label">Phone</span>
+          <span class="contact-link-val">+254 113 480 877</span>
+        </a>
+        <a href="https://linkedin.com/in/bret-leon-asugo-b7398b3a7" target="_blank" class="contact-link">
+          <span class="contact-link-label">LinkedIn</span>
+          <span class="contact-link-val">bret-leon-asugo</span>
+        </a>
+        <div class="contact-link" style="cursor: default;">
+          <span class="contact-link-label">Location</span>
+          <span class="contact-link-val">Nairobi, Kenya · Remote Worldwide</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div class="availability-card">
+        <div class="avail-label">Current Status</div>
+        <div class="avail-status">
+          <div class="avail-dot"></div>
+          <div class="avail-text">Available for Engagements</div>
+        </div>
+        <div class="avail-types">
+          <div class="avail-type">CRO Audits & Landing Page Optimisation</div>
+          <div class="avail-type">SEO Content Strategy & Product Copy</div>
+          <div class="avail-type">Keyword Research & Intent Mapping</div>
+          <div class="avail-type">Full-Funnel Conversion Analysis</div>
+          <div class="avail-type">Ongoing Retainer Partnerships</div>
+        </div>
+        <a href="mailto:asugoleon@gmail.com?subject=CRO%20Engagement%20Enquiry" class="avail-cta">Send a Project Brief</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">BRET LEON ASUGO — CRO SPECIALIST</div>
+  <div class="footer-right">NAIROBI, KENYA · REMOTE WORLDWIDE</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Staggered hero animation
+  document.querySelectorAll('.stat-row').forEach((el, i) => {
+    el.style.animation = `fadeUp 0.6s ${0.3 + i * 0.1}s ease both`;
+    el.style.opacity = '0';
+    setTimeout(() => { el.style.opacity = ''; }, (300 + i * 100));
+  });
+</script>
+</body>
+</html>
